@@ -3,91 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Utilidades - Pedrojz</title>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Guías | Pedro Jiménez Zamorano</title>
+  <meta name="description" content="Apuntes y tutoriales que escribo mientras aprendo.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 <body>
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg fixed-top">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">
-        <img src="images/favicon.png" alt="Logo personal" width="100" height="80" class="d-inline-block align-text-top rounded-circle">
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html#about">Sobre mí</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#certifications">Certificaciones</a></li>
-          <li class="nav-item"><a class="nav-link active" href="/Portfolio/utilidades.html">Utilidades</a></li>
-        </ul>
-      </div>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="ancho">
+      <a class="marca" href="index.html">Pedro Jiménez</a>
+      <nav aria-label="Principal">
+        <a href="index.html#experiencia">Experiencia</a>
+        <a href="index.html#proyectos">Proyectos</a>
+        <a href="index.html#formacion">Formación</a>
+        <a href="utilidades.html" aria-current="page">Guías</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
     </div>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero d-flex align-items-center">
-    <div class="container text-center">
-      <h1 class="display-5">Utilidades y Tutoriales</h1>
-      <p class="lead">Aquí iré compartiendo recursos, guías y notas útiles que voy creando.</p>
+  </header>
+  <main id="contenido">
+    <div class="titulo"><div class="ancho">
+      <h1>Guías</h1>
+      <p>Apuntes y tutoriales que escribo mientras aprendo.</p>
+    </div></div>
+    <div class="ancho seccion" style="border:0">
+      <article class="fila">
+        <p class="fecha">Inteligencia artificial</p>
+        <div><h3><a href="utilidades/claude.html">Claude: buenos prompts y agentes</a></h3>
+        <p>Cómo pedir las cosas para obtener mejores respuestas y cómo crear tu primer agente en Claude Code.</p></div>
+      </article>
+      <article class="fila">
+        <p class="fecha">Linux</p>
+        <div><h3><a href="utilidades/linux.html">Comandos básicos de Linux</a></h3>
+        <p>Los comandos más usados en la terminal y cómo practicarlos con los primeros niveles de Bandit.</p></div>
+      </article>
+      <article class="fila">
+        <p class="fecha">Ciberseguridad</p>
+        <div><h3><a href="utilidades/kali.html">Instalación completa de Kali Linux</a></h3>
+        <p>Descarga y verificación de la imagen, USB de arranque, instalación y configuración posterior.</p></div>
+      </article>
     </div>
-  </section>
-
-  <!-- Contenido -->
-  <section class="py-5">
-    <div class="container">
-      <h2 class="text-center mb-4">Mis recursos</h2>
-      <div class="row g-4">
-
-        <!-- Tarjeta 1 -->
-        <div class="col-md-4">
-          <div class="card cert-card shadow-sm h-100">
-            <div class="card-body">
-              <h5 class="card-title">Comandos básicos de Linux</h5>
-              <p class="card-text">Un listado rápido de comandos para manejar Linux desde la terminal.</p>
-              <a href="./utilidades/linux.html" class="btn btn-primary">Ver más</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tarjeta 2 -->
-        <div class="col-md-4">
-          <div class="card cert-card shadow-sm h-100">
-            <div class="card-body">
-              <h5 class="card-title">Usar Kali Linux en máquina virtual</h5>
-              <p class="card-text">Instalación y herramientas que contiene el SO.</p>
-              <a href="./utilidades/kali.html" class="btn btn-primary">Ver más</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tarjeta 3 -->
-        <div class="col-md-4">
-          <div class="card cert-card shadow-sm h-100">
-            <div class="card-body">
-              <h5 class="card-title">Notas de Ciberseguridad</h5>
-              <p class="card-text">Apuntes rápidos de conceptos clave y buenas prácticas.</p>
-              <a href="ciberseguridad.html" class="btn btn-primary">Ver más</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <p>&copy; Pedro Jiménez 2025</p>
+  </main>
+  <footer class="contacto">
+    <div class="ancho">
+      <ul class="vias" style="margin-top:0">
+        <li><a href="mailto:jimzampedro@gmail.com">jimzampedro@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/pedro-jim%C3%A9nez-zamorano-5b3825273/">LinkedIn</a></li>
+        <li><a href="https://github.com/JimenezPedro">GitHub</a></li>
+      </ul>
+      <p class="pie">© 2026 Pedro Jiménez Zamorano</p>
     </div>
   </footer>
-
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

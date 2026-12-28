@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude: buenos prompts y agentes | Pedro Jiménez Zamorano</title>
+  <meta name="description" content="Cómo pedir las cosas para obtener mejores respuestas y cómo crear tu primer agente en Claude Code.">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="ancho">
+      <a class="marca" href="../index.html">Pedro Jiménez</a>
+      <nav aria-label="Principal">
+        <a href="../index.html#experiencia">Experiencia</a>
+        <a href="../index.html#proyectos">Proyectos</a>
+        <a href="../index.html#formacion">Formación</a>
+        <a href="../utilidades.html" aria-current="true">Guías</a>
+        <a href="../index.html#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <div class="titulo"><div class="ancho">
+      <h1>Claude: buenos prompts y agentes</h1>
+      <p>Cómo pedir las cosas para obtener mejores respuestas y cómo crear tu primer agente en Claude Code.</p>
+    </div></div>
+    <article class="guia">
+<h2>Qué es Claude</h2>
+<p>Claude es el asistente de inteligencia artificial de Anthropic. Puedes usarlo en la web y en las aplicaciones de <a href="https://claude.ai">claude.ai</a>, en la terminal con Claude Code o desde tus propios programas mediante su API.</p>
+<p>Esta guía tiene dos partes: cómo escribir un buen prompt, que sirve en cualquiera de esos sitios, y cómo crear un agente en Claude Code.</p>
+
+<h2>Escribir un buen prompt</h2>
+<p>Piensa en Claude como en un compañero muy capaz que acaba de llegar: no conoce tu proyecto ni tus costumbres. Antes de enviar un prompt, pregúntate si alguien sin contexto sabría qué hacer con él.</p>
+
+<h3>1. Sé claro y concreto</h3>
+<p>Di qué quieres, para quién es y qué forma debe tener el resultado.</p>
+<pre><code># Poco útil
+Hazme un script de copias de seguridad
+
+# Mejor
+Escribe un script de Bash que comprima /var/www en un .tar.gz
+con la fecha en el nombre y lo guarde en /backups.
+Conserva solo las 7 copias más recientes.
+Si algo falla, debe terminar con un código de error.</code></pre>
+
+<h3>2. Explica el motivo</h3>
+<p>Cuando Claude sabe por qué pides algo, puede aplicar ese criterio también a lo que no has mencionado.</p>
+<pre><code># Poco útil
+No uses tecnicismos
+
+# Mejor
+Lo leerá un cliente sin perfil técnico que debe decidir
+si aprueba el presupuesto, así que evita los tecnicismos.</code></pre>
+
+<h3>3. Pide lo que quieres, no lo que no quieres</h3>
+<p>«Responde en párrafos cortos» funciona mejor que «no uses listas».</p>
+
+<h3>4. Añade ejemplos</h3>
+<p>Son una de las formas más fiables de fijar el tono y el formato. Lo recomendable es incluir entre 3 y 5, parecidos a tu caso real y distintos entre sí. Este fragmento muestra dos:</p>
+<pre><code>Clasifica cada incidencia por prioridad.
+
+&lt;examples&gt;
+  &lt;example&gt;
+  Incidencia: la web no carga para ningún usuario
+  Prioridad: alta
+  &lt;/example&gt;
+  &lt;example&gt;
+  Incidencia: el logo se ve borroso en el pie de página
+  Prioridad: baja
+  &lt;/example&gt;
+&lt;/examples&gt;</code></pre>
+
+<h3>5. Separa las partes con etiquetas</h3>
+<p>Si mezclas instrucciones, contexto y datos, enciérralos en etiquetas XML con nombres descriptivos. Si el documento es largo, ponlo al principio y deja la petición para el final.</p>
+<pre><code>&lt;registro&gt;
+(aquí, el contenido del log)
+&lt;/registro&gt;
+
+&lt;contexto&gt;
+Servidor web en producción. El fallo empezó tras actualizar ayer.
+&lt;/contexto&gt;
+
+&lt;instrucciones&gt;
+1. Cita las líneas del registro relacionadas con el fallo.
+2. Propón la causa más probable y cómo comprobarla.
+3. Si falta información para saberlo, dilo.
+&lt;/instrucciones&gt;</code></pre>
+
+<h3>6. Dale un rol</h3>
+<p>Una sola frase ya orienta el enfoque y el tono: «Eres administrador de sistemas y revisas configuraciones de servidores Linux».</p>
+
+<h3>7. Corrige sobre la marcha</h3>
+<p>Si la primera respuesta no es lo que buscabas, di qué falla y por qué. Si repites el mismo tipo de petición, guarda la versión que mejor te haya funcionado.</p>
+
+<h3>Plantilla</h3>
+<pre><code>Eres [rol].
+
+Contexto: [situación, para quién es y para qué sirve]
+
+Tarea: [qué debe hacer, en pasos si importa el orden]
+
+Formato: [extensión, estructura, idioma]
+
+Está bien si: [cómo sabrás que el resultado es correcto]</code></pre>
+
+<div class="nota"><strong>Seguridad:</strong> no pegues contraseñas, claves de API ni datos personales en un prompt. Y revisa siempre el resultado: Claude puede equivocarse aunque suene convincente.</div>
+
+<h2>Qué es un agente</h2>
+<p>En un chat normal, tú preguntas y Claude responde. Un agente decide por sí mismo los pasos para llegar a un objetivo y usa herramientas: lee archivos, busca, ejecuta comandos, comprueba el resultado y continúa.</p>
+<p>No siempre hace falta uno. Los agentes suelen tardar y costar más, así que empieza por lo más sencillo:</p>
+<table class="comandos"><tbody>
+<tr><td>Un buen prompt</td><td>La tarea se resuelve en una respuesta</td></tr>
+<tr><td>Un flujo fijo de pasos</td><td>Sabes de antemano qué pasos hay que dar</td></tr>
+<tr><td>Un agente</td><td>Los pasos dependen de lo que se vaya encontrando</td></tr>
+</tbody></table>
+
+<h2>Crear un agente en Claude Code</h2>
+<p>Claude Code permite crear <strong>subagentes</strong>: ayudantes especializados con sus propias instrucciones, sus herramientas y su propio contexto. Hacen el trabajo aparte y devuelven solo el resultado, sin llenar tu conversación.</p>
+
+<h3>1. Elige dónde guardarlo</h3>
+<p>Cada subagente es un archivo Markdown.</p>
+<table class="comandos"><tbody>
+<tr><td><code>.claude/agents/</code></td><td>Solo para el proyecto actual; puedes compartirlo con tu equipo en Git</td></tr>
+<tr><td><code>~/.claude/agents/</code></td><td>Para todos tus proyectos</td></tr>
+</tbody></table>
+
+<h3>2. Escribe el archivo</h3>
+<p>Este ejemplo busca credenciales olvidadas en el código. Guárdalo como <code>.claude/agents/revisor-secretos.md</code>:</p>
+<pre><code>---
+name: revisor-secretos
+description: Busca contraseñas, claves y tokens escritos en el código. Úsalo antes de subir cambios a un repositorio.
+tools: Read, Grep, Glob
+model: sonnet
+---
+
+Eres especialista en seguridad de aplicaciones.
+
+Cuando te llamen:
+1. Busca contraseñas, claves de API, tokens y cadenas de conexión.
+2. Revisa sobre todo los archivos de configuración.
+3. Descarta los valores de ejemplo evidentes.
+
+Por cada hallazgo indica el archivo, la línea, el riesgo y cómo
+corregirlo. No copies nunca el secreto completo en la respuesta.
+Si no encuentras nada, dilo y enumera qué has revisado.</code></pre>
+<p>También puedes pedirle a Claude que lo escriba por ti: describe qué debe hacer y dónde guardarlo, y revisa el archivo antes de usarlo.</p>
+
+<h3>3. Entiende cada campo</h3>
+<table class="comandos"><tbody>
+<tr><td><code>name</code></td><td>Identificador único. Obligatorio</td></tr>
+<tr><td><code>description</code></td><td>Cuándo debe usarse: Claude la lee para decidir si le delega una tarea. Obligatorio</td></tr>
+<tr><td><code>tools</code></td><td>Herramientas permitidas. Si no lo pones, hereda todas las disponibles para subagentes</td></tr>
+<tr><td><code>model</code></td><td>Modelo que utiliza, por ejemplo <code>haiku</code>, <code>sonnet</code> u <code>opus</code></td></tr>
+</tbody></table>
+<p>El texto que va debajo son sus instrucciones, y se escriben con los mismos criterios que cualquier prompt.</p>
+
+<h3>4. Pruébalo</h3>
+<p>Pídelo con tus palabras o menciónalo con <code>@</code>. Si Claude no lo encuentra, reinicia Claude Code.</p>
+<pre><code>Usa el subagente revisor-secretos en este proyecto
+
+@agent-revisor-secretos revisa la carpeta config</code></pre>
+
+<h2>Buenas prácticas con agentes</h2>
+<ul>
+<li><strong>Una sola función por agente.</strong> Es más fácil de describir, de probar y de corregir.</li>
+<li><strong>Los permisos justos.</strong> Si solo tiene que revisar, no le des herramientas para editar ni ejecutar comandos.</li>
+<li><strong>Una descripción precisa.</strong> Explica cuándo usarlo y en qué se distingue de los demás.</li>
+<li><strong>Un final claro.</strong> Indica qué debe entregar y qué hacer si no encuentra nada.</li>
+<li><strong>Supervisión.</strong> Pide confirmación antes de acciones difíciles de deshacer, como borrar datos o publicar cambios.</li>
+</ul>
+
+<h2>Recursos útiles</h2>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Buenas prácticas de prompts</a>, documentación oficial en inglés</li>
+<li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes en Claude Code</a>, documentación oficial en inglés</li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>, artículo de Anthropic</li>
+</ul>
+    </article>
+  </main>
+  <footer class="contacto">
+    <div class="ancho">
+      <ul class="vias" style="margin-top:0">
+        <li><a href="mailto:jimzampedro@gmail.com">jimzampedro@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/pedro-jim%C3%A9nez-zamorano-5b3825273/">LinkedIn</a></li>
+        <li><a href="https://github.com/JimenezPedro">GitHub</a></li>
+      </ul>
+      <p class="pie">© 2026 Pedro Jiménez Zamorano</p>
+    </div>
+  </footer>
+</body>
+</html>
